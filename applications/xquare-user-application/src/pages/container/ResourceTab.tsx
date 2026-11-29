@@ -61,56 +61,60 @@ function ResourceTab({ container: ct }: { container: PveContainer }) {
         <UsageCard>
           <SpaceBetween>
             <Label>CPU</Label>
-            <Muted>{values.cpuCores} Core</Muted>
+            <Muted>{appliedValues.cpuCores} Core</Muted>
           </SpaceBetween>
           <Percent>
-            {toPercent(ct.usage.cpuUsedCores, values.cpuCores)}%
+            {toPercent(ct.usage.cpuUsedCores, appliedValues.cpuCores)}%
           </Percent>
           <Track>
             <Level
               style={{
-                width: `${toPercent(ct.usage.cpuUsedCores, values.cpuCores)}%`,
+                width: `${toPercent(ct.usage.cpuUsedCores, appliedValues.cpuCores)}%`,
               }}
             />
           </Track>
           <Muted>
-            {ct.usage.cpuUsedCores} / {values.cpuCores} Core 사용 중
+            {ct.usage.cpuUsedCores} / {appliedValues.cpuCores} Core 사용 중
           </Muted>
         </UsageCard>
         <UsageCard>
           <SpaceBetween>
             <Label>Memory</Label>
-            <Muted>{formatMiB(values.memoryMiB)}</Muted>
+            <Muted>{formatMiB(appliedValues.memoryMiB)}</Muted>
           </SpaceBetween>
           <Percent>
-            {toPercent(ct.usage.memoryUsedMiB, values.memoryMiB)}%
+            {toPercent(ct.usage.memoryUsedMiB, appliedValues.memoryMiB)}%
           </Percent>
           <Track>
             <Level
               style={{
-                width: `${toPercent(ct.usage.memoryUsedMiB, values.memoryMiB)}%`,
+                width: `${toPercent(ct.usage.memoryUsedMiB, appliedValues.memoryMiB)}%`,
               }}
             />
           </Track>
           <Muted>
-            {formatMiB(ct.usage.memoryUsedMiB)} / {formatMiB(values.memoryMiB)}
+            {formatMiB(ct.usage.memoryUsedMiB)} /{" "}
+            {formatMiB(appliedValues.memoryMiB)}
           </Muted>
         </UsageCard>
         <UsageCard>
           <SpaceBetween>
             <Label>Swap</Label>
-            <Muted>{formatMiB(values.swapMiB)}</Muted>
+            <Muted>{formatMiB(appliedValues.swapMiB)}</Muted>
           </SpaceBetween>
-          <Percent>{toPercent(ct.usage.swapUsedMiB, values.swapMiB)}%</Percent>
+          <Percent>
+            {toPercent(ct.usage.swapUsedMiB, appliedValues.swapMiB)}%
+          </Percent>
           <Track>
             <Level
               style={{
-                width: `${toPercent(ct.usage.swapUsedMiB, values.swapMiB)}%`,
+                width: `${toPercent(ct.usage.swapUsedMiB, appliedValues.swapMiB)}%`,
               }}
             />
           </Track>
           <Muted>
-            {formatMiB(ct.usage.swapUsedMiB)} / {formatMiB(values.swapMiB)}
+            {formatMiB(ct.usage.swapUsedMiB)} /{" "}
+            {formatMiB(appliedValues.swapMiB)}
           </Muted>
         </UsageCard>
       </UsageCards>

@@ -73,7 +73,9 @@ function ContainerPage() {
         {selected && activeTab === "summary" && (
           <SummaryTab container={selected} />
         )}
-        {selected && activeTab === "disk" && <DiskTab container={selected} />}
+        {selected && activeTab === "disk" && (
+          <DiskTab key={selected.id} container={selected} />
+        )}
         {selected && activeTab === "resource" && (
           <ResourceTab key={selected.id} container={selected} />
         )}

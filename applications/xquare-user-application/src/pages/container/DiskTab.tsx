@@ -18,8 +18,16 @@ function DiskTab({ container: ct }: { container: PveContainer }) {
 
   const addDisk = () => {
     const nextIndex = disks.filter((disk) => disk.kind === "mount").length;
+    let diskIndex = nextIndex;
+    while (
+      disks.some(
+        (disk) => disk.id === `local-lvm:vm-${ct.id}-disk-${diskIndex}`,
+      )
+    ) {
+      diskIndex += 1;
+    }
     const disk: PveDisk = {
-      id: `local-lvm:vm-${ct.id}-disk-${disks.length}`,
+      id: `local-lvm:vm-${ct.id}-disk-${diskIndex}`,
       label: `Mount point · mp${nextIndex + 1}`,
       kind: "mount",
       storage: "local-lvm",
