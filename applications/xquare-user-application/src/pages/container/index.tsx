@@ -5,12 +5,14 @@ import { useAuthGuard } from "@xquare/hooks";
 import { Xquare_colors } from "@xquare/user-interfaces";
 import ContainerList from "./ContainerList";
 import SummaryTab from "./SummaryTab";
+import DiskTab from "./DiskTab";
+import ResourceTab from "./ResourceTab";
 import { mockContainers } from "./mock";
 
 const TABS = [
   { id: "summary", label: "Summary", ready: true },
-  { id: "resource", label: "Resource", ready: false },
-  { id: "disk", label: "Disk", ready: false },
+  { id: "resource", label: "Resource", ready: true },
+  { id: "disk", label: "Disk", ready: true },
   { id: "console", label: "Console", ready: false },
 ] as const;
 
@@ -68,8 +70,21 @@ function ContainerPage() {
           selectedId={selectedId}
           onSelect={setSelectedId}
         />
-        {selected && activeTab === "summary" && (
-          <SummaryTab container={selected} />
+        {selected && (
+          <>
+            <TabPanel hidden={activeTab !== "summary"}>
+              <SummaryTab key={`summary-${selected.id}`} container={selected} />
+            </TabPanel>
+            <TabPanel hidden={activeTab !== "disk"}>
+              <DiskTab key={`disk-${selected.id}`} container={selected} />
+            </TabPanel>
+            <TabPanel hidden={activeTab !== "resource"}>
+              <ResourceTab
+                key={`resource-${selected.id}`}
+                container={selected}
+              />
+            </TabPanel>
+          </>
         )}
       </Management>
     </Wrapper>
@@ -159,6 +174,10 @@ const Management = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 20px;
+`;
+
+const TabPanel = styled.div`
+  min-width: 0;
 `;
 
 export default ContainerPage;
