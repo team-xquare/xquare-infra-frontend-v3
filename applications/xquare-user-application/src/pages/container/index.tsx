@@ -177,6 +177,7 @@ const Management = styled.div`
 `;
 
 const TabPanel = styled.div`
+  flex: 1;
   min-width: 0;
 `;
 
