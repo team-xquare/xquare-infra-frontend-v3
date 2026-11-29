@@ -70,14 +70,21 @@ function ContainerPage() {
           selectedId={selectedId}
           onSelect={setSelectedId}
         />
-        {selected && activeTab === "summary" && (
-          <SummaryTab container={selected} />
-        )}
-        {selected && activeTab === "disk" && (
-          <DiskTab key={selected.id} container={selected} />
-        )}
-        {selected && activeTab === "resource" && (
-          <ResourceTab key={selected.id} container={selected} />
+        {selected && (
+          <>
+            <TabPanel hidden={activeTab !== "summary"}>
+              <SummaryTab key={`summary-${selected.id}`} container={selected} />
+            </TabPanel>
+            <TabPanel hidden={activeTab !== "disk"}>
+              <DiskTab key={`disk-${selected.id}`} container={selected} />
+            </TabPanel>
+            <TabPanel hidden={activeTab !== "resource"}>
+              <ResourceTab
+                key={`resource-${selected.id}`}
+                container={selected}
+              />
+            </TabPanel>
+          </>
         )}
       </Management>
     </Wrapper>
@@ -167,6 +174,10 @@ const Management = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 20px;
+`;
+
+const TabPanel = styled.div`
+  min-width: 0;
 `;
 
 export default ContainerPage;

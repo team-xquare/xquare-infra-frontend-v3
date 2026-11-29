@@ -17,21 +17,23 @@ function DiskTab({ container: ct }: { container: PveContainer }) {
     .reduce((total, disk) => total + disk.sizeGiB, 0);
 
   const addDisk = () => {
-    const nextIndex = disks.filter((disk) => disk.kind === "mount").length;
-    let diskIndex = nextIndex;
+    let diskIndex = 0;
     while (
       disks.some(
-        (disk) => disk.id === `local-lvm:vm-${ct.id}-disk-${diskIndex}`,
+        (disk) =>
+          disk.id === `local-lvm:vm-${ct.id}-disk-${diskIndex}` ||
+          disk.mountPath === `/data${diskIndex}` ||
+          disk.label === `Mount point · mp${diskIndex}`,
       )
     ) {
       diskIndex += 1;
     }
     const disk: PveDisk = {
       id: `local-lvm:vm-${ct.id}-disk-${diskIndex}`,
-      label: `Mount point · mp${nextIndex + 1}`,
+      label: `Mount point · mp${diskIndex}`,
       kind: "mount",
       storage: "local-lvm",
-      mountPath: `/data${nextIndex + 1}`,
+      mountPath: `/data${diskIndex}`,
       sizeGiB: 50,
       filesystem: "ext4",
       backup: true,
