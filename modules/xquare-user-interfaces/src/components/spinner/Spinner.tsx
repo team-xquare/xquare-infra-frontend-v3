@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import Xquare_colors from "../../styles";
 
-interface SpinnerProps {
+export interface SpinnerProps {
   size?: "small" | "medium" | "large";
 }
 
