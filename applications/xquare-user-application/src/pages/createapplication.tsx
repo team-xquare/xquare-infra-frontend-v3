@@ -648,6 +648,7 @@ const CreateApplication = () => {
               <Tooltip
                 content="GitHub App이 설치된 Organization의 Repository를 불러옵니다. 설치 후 다시 불러오기를 눌러주세요."
                 position="bottom"
+                interactiveChild
               >
                 <Button_square
                   type="button"
@@ -664,6 +665,7 @@ const CreateApplication = () => {
               <Tooltip
                 content="앱이 설치된 organization에 한해 불러올 수 있습니다. organization이 안보이면, App을 설치해 주세요."
                 position="left"
+                interactiveChild
               >
                 <Button_square
                   type="button"

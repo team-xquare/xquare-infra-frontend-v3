@@ -23,4 +23,10 @@ export interface TooltipProps {
   delayHide?: number;
   /** 터치 환경에서 동작 허용 여부 */
   enableTouch?: boolean;
+  /**
+   * children이 버튼·링크처럼 스스로 포커스를 받는 요소일 때 true로 지정합니다.
+   * 툴팁이 children을 별도의 `<button>`으로 감싸지 않으므로 버튼이 중첩되지 않고,
+   * children의 접근성 이름도 그대로 유지됩니다. (기본값: false)
+   */
+  interactiveChild?: boolean;
 }

@@ -1,10 +1,5 @@
 /** @jsxImportSource @emotion/react */
-import {
-  useState,
-  useRef,
-  useEffect,
-  useCallback,
-} from "react";
+import { useState, useRef, useEffect, useCallback, useId } from "react";
 import * as S from "./Tooltip.styles";
 import type { TooltipProps } from "./Tooltip.types";
 
@@ -14,12 +9,14 @@ type TimerId = ReturnType<typeof setTimeout>;
  * Tooltip 컴포넌트
  *
  * ```tsx
+ * // 아이콘·텍스트처럼 포커스를 받지 않는 요소는 툴팁이 버튼으로 감싸 줍니다.
  * <Tooltip content="이것은 도움말입니다">
- *   <button>도움말</button>
+ *   <InfoIcon size={18} />
  * </Tooltip>
  *
- * <Tooltip content="복사되었습니다" position="top" iconType="success">
- *   <IconButton icon={<CopyIcon />} />
+ * // 버튼처럼 스스로 포커스를 받는 요소는 interactiveChild로 감싸지 않게 합니다.
+ * <Tooltip content="저장소 목록을 불러옵니다" interactiveChild>
+ *   <Button_square>불러오기</Button_square>
  * </Tooltip>
  * ```
  */
@@ -31,7 +28,9 @@ const Tooltip = ({
   delayShow = 200,
   delayHide = 100,
   enableTouch = true,
+  interactiveChild = false,
 }: TooltipProps) => {
+  const tooltipId = useId();
   const [isVisible, setIsVisible] = useState(false);
   const [adjustedPosition, setAdjustedPosition] =
     useState<TooltipProps["position"]>(position);
@@ -138,30 +137,35 @@ const Tooltip = ({
   }, []);
 
   return (
+    // focus/blur는 버블링되므로 컨테이너에서 받으면 안쪽 버튼(interactiveChild)의 포커스도 처리됩니다.
     <S.TooltipContainer
       ref={containerRef}
       className={className}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
     >
-      <S.TooltipTrigger
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        type="button"
-        tabIndex={0}
-        aria-label={typeof content === "string" ? content : "추가 정보"}
-        aria-describedby={isVisible ? "tooltip-content" : undefined}
-      >
-        {children}
-      </S.TooltipTrigger>
+      {interactiveChild ? (
+        <S.TooltipTrigger as="span">{children}</S.TooltipTrigger>
+      ) : (
+        <S.TooltipTrigger
+          type="button"
+          tabIndex={0}
+          aria-label={typeof content === "string" ? content : "추가 정보"}
+          aria-describedby={isVisible ? tooltipId : undefined}
+        >
+          {children}
+        </S.TooltipTrigger>
+      )}
 
       {isVisible && (
         <S.TooltipPopover
           ref={popoverRef}
           $position={adjustedPosition || position}
           $isVisible={isVisible}
-          id="tooltip-content"
+          id={tooltipId}
           role="tooltip"
         >
           <S.TooltipContent>
