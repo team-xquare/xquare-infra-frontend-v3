@@ -28,6 +28,12 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-docs"),
   ],
   framework: getAbsolutePath("@storybook/react-vite"),
+  // @xquare/utils 일부 파일은 VITE_API_BASE_URL이 없으면 import 시점에 에러를 던집니다.
+  // 실제 서버를 호출하지 않도록 접속되지 않는 주소(.invalid)를 넣고, 응답은 스토리에서 목킹합니다.
+  env: (config) => ({
+    ...config,
+    VITE_API_BASE_URL: "https://api.storybook.invalid",
+  }),
   async viteFinal(viteConfig) {
     const { mergeConfig } = await import("vite");
 
