@@ -1,0 +1,110 @@
+import { Meta, IconGallery, IconItem } from "@storybook/addon-docs/blocks";
+
+import InfoIcon from "./icons/InfoIcon";
+import QuestionIcon from "./icons/QuestionIcon";
+import TrashCanIcon from "./icons/TrashCanIcon.svg";
+import Logo from "./icons/Logo.svg";
+import Logo256 from "./icons/Logo_256.png";
+import Logo512 from "./icons/Logo_512.png";
+import PodImg from "./pod.svg";
+import DatabaseImg from "./db.svg";
+import HomeImg from "./home_img.png";
+
+<Meta title="Foundations/Assets" />
+
+# Assets
+
+`@xquare/user-interfaces`가 내보내는 아이콘과 이미지입니다. 아래 이름 그대로 패키지에서 가져옵니다.
+
+```tsx
+import { InfoIcon, Logo, HomeImg } from "@xquare/user-interfaces";
+
+<InfoIcon size={18} />                      // React 컴포넌트
+<img src={Logo} alt="Xquare logo" />        // svg·png는 이미지 URL(string)
+const Banner = styled.div`background-image: url(${HomeImg});`;
+```
+
+## 아이콘 컴포넌트
+
+`size`(px)와 `color`를 받는 React 컴포넌트입니다. 크기·색을 바꿔 보려면 [InfoIcon](?path=/docs/foundations-icons-infoicon--docs), [QuestionIcon](?path=/docs/foundations-icons-questionicon--docs) 문서를 참고하세요.
+
+<IconGallery>
+  <IconItem name="InfoIcon">
+    <InfoIcon size={24} />
+  </IconItem>
+  <IconItem name="QuestionIcon">
+    <QuestionIcon size={24} />
+  </IconItem>
+</IconGallery>
+
+## 이미지 아이콘
+
+이미지 URL로 내보내므로 `<img src>`나 CSS `url()`에 넣어 사용합니다.
+
+<IconGallery>
+  <IconItem name="TrashCanIcon">
+    <img src={TrashCanIcon} alt="" style={{ height: 24 }} />
+  </IconItem>
+  <IconItem name="PodImg">
+    <img src={PodImg} alt="" style={{ height: 32 }} />
+  </IconItem>
+  <IconItem name="DatabaseImg">
+    <img src={DatabaseImg} alt="" style={{ height: 32 }} />
+  </IconItem>
+</IconGallery>
+
+- `PodImg`, `DatabaseImg`는 어플리케이션·애드온 목록 아이템과 배포 요약에서 종류를 표시할 때 사용합니다.
+
+## 로고
+
+<div
+  style={{ display: "flex", alignItems: "flex-end", gap: 32, flexWrap: "wrap" }}
+>
+  <figure style={{ margin: 0, textAlign: "center" }}>
+    <img
+      src={Logo}
+      alt="Xquare logo"
+      style={{ width: 120, borderRadius: 16 }}
+    />
+    <figcaption>
+      <code>Logo</code> · svg
+    </figcaption>
+  </figure>
+  <figure style={{ margin: 0, textAlign: "center" }}>
+    <img
+      src={Logo256}
+      alt="Xquare logo 256"
+      style={{ width: 96, borderRadius: 12 }}
+    />
+    <figcaption>
+      <code>Logo256</code> · 256×256 png
+    </figcaption>
+  </figure>
+  <figure style={{ margin: 0, textAlign: "center" }}>
+    <img
+      src={Logo512}
+      alt="Xquare logo 512"
+      style={{ width: 96, borderRadius: 12 }}
+    />
+    <figcaption>
+      <code>Logo512</code> · 512×512 png
+    </figcaption>
+  </figure>
+</div>
+
+- `Logo`는 로그인·회원가입·비밀번호 찾기 화면 상단에 사용합니다.
+
+## 배너 이미지
+
+<figure style={{ margin: 0 }}>
+  <img
+    src={HomeImg}
+    alt=""
+    style={{ width: "100%", maxWidth: 720, borderRadius: 12 }}
+  />
+  <figcaption>
+    <code>HomeImg</code> · 1176×259 png
+  </figcaption>
+</figure>
+
+- 홈과 Deployment 페이지 상단 배너의 `background-image`로 사용합니다.

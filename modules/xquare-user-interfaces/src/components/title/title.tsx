@@ -3,7 +3,7 @@ import React from "react";
 import styled from "@emotion/styled";
 import { Xquare_colors } from "../../styles/colors";
 
-interface TitleProps {
+export interface TitleProps {
   title: string;
   subTitle?: string;
 }

@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-interface QuestionIconProps extends SVGProps<SVGSVGElement> {
+export interface QuestionIconProps extends SVGProps<SVGSVGElement> {
   size?: number;
   color?: string;
 }
