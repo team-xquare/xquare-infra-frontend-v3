@@ -1,8 +1,23 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useArgs } from "storybook/preview-api";
 import { expect, fn } from "storybook/test";
 
-import { Input_record } from "./Input_record";
+import { Input_record, type InputProps } from "./Input_record";
+
+// 제어 컴포넌트이므로 입력값을 상태로 들고 있는 래퍼로 감싸 스토리에서 직접 입력할 수 있게 합니다.
+const StatefulInput_record = (props: InputProps) => {
+  const [value, setValue] = useState(props.value);
+  return (
+    <Input_record
+      {...props}
+      value={value}
+      onChange={(event) => {
+        props.onChange(event);
+        setValue(event.target.value);
+      }}
+    />
+  );
+};
 
 const meta = {
   title: "Components/Input/Input_record",
@@ -42,19 +57,8 @@ const meta = {
     placeholder: "ex) src/main/**",
     onChange: fn(),
   },
-  // 입력한 값이 args.value에 반영되도록 상태를 연결합니다.
-  render: function Render(args) {
-    const [, updateArgs] = useArgs();
-    return (
-      <Input_record
-        {...args}
-        onChange={(event) => {
-          args.onChange(event);
-          updateArgs({ value: event.target.value });
-        }}
-      />
-    );
-  },
+  // Controls에서 value를 바꾸면 key가 바뀌어 새 값으로 다시 그립니다.
+  render: (args) => <StatefulInput_record key={String(args.value)} {...args} />,
 } satisfies Meta<typeof Input_record>;
 
 export default meta;

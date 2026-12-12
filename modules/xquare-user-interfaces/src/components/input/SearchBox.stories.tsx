@@ -1,8 +1,23 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useArgs } from "storybook/preview-api";
 import { expect, fn } from "storybook/test";
 
-import { SearchBox } from "./SearchBox";
+import { SearchBox, type SearchBoxProps } from "./SearchBox";
+
+// 제어 컴포넌트이므로 입력값을 상태로 들고 있는 래퍼로 감싸 스토리에서 직접 입력할 수 있게 합니다.
+const StatefulSearchBox = (props: SearchBoxProps) => {
+  const [value, setValue] = useState(props.value);
+  return (
+    <SearchBox
+      {...props}
+      value={value}
+      onChange={(event) => {
+        props.onChange(event);
+        setValue(event.target.value);
+      }}
+    />
+  );
+};
 
 const meta = {
   title: "Components/Input/SearchBox",
@@ -42,30 +57,19 @@ const meta = {
     placeholder: "검색어를 입력해주세요",
     onChange: fn(),
   },
-  // 입력한 값이 args.value에 반영되도록 상태를 연결합니다.
-  render: function Render(args) {
-    const [, updateArgs] = useArgs();
-    return (
-      <SearchBox
-        {...args}
-        onChange={(event) => {
-          args.onChange(event);
-          updateArgs({ value: event.target.value });
-        }}
-      />
-    );
-  },
+  // Controls에서 value를 바꾸면 key가 바뀌어 새 값으로 다시 그립니다.
+  render: (args) => <StatefulSearchBox key={String(args.value)} {...args} />,
 } satisfies Meta<typeof SearchBox>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // useArgs로 args가 갱신될 때마다 mock 호출 기록이 초기화되므로 onChange 호출 횟수 대신 값을 검증합니다.
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByPlaceholderText("검색어를 입력해주세요");
     await userEvent.type(input, "redis");
     await expect(input).toHaveValue("redis");
+    await expect(args.onChange).toHaveBeenCalledTimes(5);
   },
 };
 

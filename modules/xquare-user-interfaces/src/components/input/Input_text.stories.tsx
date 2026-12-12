@@ -1,9 +1,24 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useArgs } from "storybook/preview-api";
 import { expect, fn } from "storybook/test";
 
-import { Input_text } from "./Input_text";
+import { Input_text, type InputProps } from "./Input_text";
 import { Xquare_colors } from "../../styles/colors";
+
+// 제어 컴포넌트이므로 입력값을 상태로 들고 있는 래퍼로 감싸 스토리에서 직접 입력할 수 있게 합니다.
+const StatefulInput_text = (props: InputProps) => {
+  const [value, setValue] = useState(props.value);
+  return (
+    <Input_text
+      {...props}
+      value={value}
+      onChange={(event) => {
+        props.onChange(event);
+        setValue(event.target.value);
+      }}
+    />
+  );
+};
 
 const meta = {
   title: "Components/Input/Input_text",
@@ -56,19 +71,8 @@ const meta = {
     onChange: fn(),
     onKeyDown: fn(),
   },
-  // 입력한 값이 args.value에 반영되도록 상태를 연결합니다.
-  render: function Render(args) {
-    const [, updateArgs] = useArgs();
-    return (
-      <Input_text
-        {...args}
-        onChange={(event) => {
-          args.onChange(event);
-          updateArgs({ value: event.target.value });
-        }}
-      />
-    );
-  },
+  // Controls에서 value를 바꾸면 key가 바뀌어 새 값으로 다시 그립니다.
+  render: (args) => <StatefulInput_text key={String(args.value)} {...args} />,
 } satisfies Meta<typeof Input_text>;
 
 export default meta;
@@ -77,16 +81,12 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByPlaceholderText("아이디를 입력해주세요");
+    await userEvent.type(input, "xquare{Enter}");
 
-    // 입력으로 args가 갱신되면 mock 기록이 초기화되므로 Enter 키 검증을 먼저 합니다.
-    await userEvent.click(input);
-    await userEvent.keyboard("{Enter}");
-    await expect(args.onKeyDown).toHaveBeenCalledWith(
+    await expect(input).toHaveValue("xquare");
+    await expect(args.onKeyDown).toHaveBeenLastCalledWith(
       expect.objectContaining({ key: "Enter" }),
     );
-
-    await userEvent.type(input, "xquare");
-    await expect(input).toHaveValue("xquare");
   },
 };
 
