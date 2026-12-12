@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 import { useNavigate } from "react-router-dom";
 import { Xquare_colors } from "../../../styles/colors";
 
-interface NoticeItemProps {
+export interface NoticeItemProps {
   type: "notice" | "feed";
   id: string | number;
   NoticeValue: string;
