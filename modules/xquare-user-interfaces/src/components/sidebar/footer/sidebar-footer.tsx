@@ -13,7 +13,7 @@ import {
   SideBarFooterProjectDiv,
 } from "./sidebar-footer-style";
 
-interface SidebarFooterProps {
+export interface SidebarFooterProps {
   name: string;
   project: string;
   teams?: Team[];
