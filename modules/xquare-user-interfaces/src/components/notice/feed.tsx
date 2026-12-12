@@ -7,7 +7,7 @@ import { Typography } from "../typography/index";
 import { SearchBox } from "../input/index";
 import Xquare_colors from "../../styles";
 
-interface FeedProps {
+export interface FeedProps {
   page: number;
 }
 

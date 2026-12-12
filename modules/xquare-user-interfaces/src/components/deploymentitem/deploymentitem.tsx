@@ -5,7 +5,7 @@ import { Typography } from "../typography";
 import PodImg from "../../assets/pod.svg";
 import DatabaseImg from "../../assets/db.svg";
 
-interface DeploymentItemProps {
+export interface DeploymentItemProps {
   id: string;
   title: string;
   domain: string;

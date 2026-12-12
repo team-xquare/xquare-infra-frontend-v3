@@ -7,7 +7,7 @@ import Xquare_colors from "../../styles";
 import type { DeploymentListResponse } from "@xquare/utils";
 import { LoadingOverlay } from "../loadingoverlays";
 
-interface SummaryProps {
+export interface SummaryProps {
   page?: number;
   deploymentData?: Record<number, DeploymentListResponse> | null;
   deploymentLoading?: boolean;

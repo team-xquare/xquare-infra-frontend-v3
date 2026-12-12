@@ -19,7 +19,7 @@ import {
   needsWorkingDirectory,
 } from "@xquare/utils";
 
-interface DeploymentContentsProps {
+export interface DeploymentContentsProps {
   applicationId?: number;
   editable: boolean;
   onSave: () => void;

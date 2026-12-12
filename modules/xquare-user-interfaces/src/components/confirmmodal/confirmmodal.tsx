@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import styled from "@emotion/styled";
 import Xquare_colors from "../../styles";
 
-interface ConfirmModalProps {
+export interface ConfirmModalProps {
   title: string;
   description: string;
   confirmLabel?: string;

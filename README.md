@@ -29,7 +29,7 @@
 
 - React 19 · TypeScript 5.9 · React Router DOM
 - Vite 7 · Bun 1.3.2 · Turbo Repo 2.x
-- Emotion · Storybook (추가 예정, 디자인 시스템 기반)
+- Emotion · Storybook 10 (공통 UI 컴포넌트 문서화 · 인터랙션 테스트)
 - ESLint 9 · Prettier 3 · Husky · lint-staged
 
 ## 🏗️ 아키텍처 개요
@@ -90,6 +90,18 @@ bun install
 | 린트 검사              | `bun run lint`                                     |
 
 > Husky와 lint-staged가 커밋 전 자동으로 포맷팅 및 린트를 실행합니다. 로컬에서 동일한 명령을 수행하면 CI와 일관된 결과를 확인할 수 있습니다.
+
+### 📚 Storybook
+
+| 작업                                   | 명령어                    |
+| -------------------------------------- | ------------------------- |
+| Storybook 실행 (http://localhost:6006) | `bun run storybook`       |
+| 정적 빌드 (`storybook-static/`)        | `bun run build-storybook` |
+| 스토리 테스트 (play 함수 · a11y 검사)  | `bun run test-storybook`  |
+
+- 스토리는 [modules/xquare-user-interfaces/src](modules/xquare-user-interfaces/src)의 컴포넌트 옆에 `*.stories.tsx`로 있습니다. 작성 규칙과 API 목킹 방법은 Storybook의 **Introduction** 문서를 참고하세요.
+- 스토리 테스트는 Vitest 브라우저 모드로 실행되며 Playwright Chromium이 필요합니다. 처음 한 번 `bunx playwright install chromium`을 실행하세요.
+- Pull Request마다 GitHub Actions에서 Storybook 빌드와 스토리 테스트를 실행합니다.
 
 ## 🌐 환경 변수
 

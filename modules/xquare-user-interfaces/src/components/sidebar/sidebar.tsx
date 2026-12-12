@@ -12,14 +12,14 @@ import {
   SidebarNavContent,
 } from "./sidebar-style";
 
-interface SidebarNavItem {
+export interface SidebarNavItem {
   id: string;
   label: string;
   subItems?: SidebarNavItem[];
   path?: string;
 }
 
-interface SidebarProps {
+export interface SidebarProps {
   navItems: SidebarNavItem[];
   projectName: string;
   searchPlaceholder: string;
@@ -55,7 +55,7 @@ function Sidebar({
 
   const activeItemId =
     navItems.find(
-      (i) => isMatch(i.path) || i.subItems?.some((s) => isMatch(s.path))
+      (i) => isMatch(i.path) || i.subItems?.some((s) => isMatch(s.path)),
     )?.id ??
     navItems[0]?.id ??
     "";
@@ -66,14 +66,14 @@ function Sidebar({
       navItems
         .find((i) => i.id === itemId)
         ?.subItems?.some((sub) => sub.id === activeItemId),
-    [activeItemId, navItems]
+    [activeItemId, navItems],
   );
 
   const handleMainItemClick = useCallback(
     (itemId: string) => {
       onNavItemClick(itemId);
     },
-    [onNavItemClick]
+    [onNavItemClick],
   );
 
   return (

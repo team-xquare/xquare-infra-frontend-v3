@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import { Typography } from "../typography/index";
 
-interface ErrorMessageProps {
+export interface ErrorMessageProps {
   message: string;
   style?: React.CSSProperties;
 }
