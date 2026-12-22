@@ -15,7 +15,7 @@ interface RoutesItem {
   port: number;
 }
 
-interface RoutesContentsProps {
+export interface RoutesContentsProps {
   applicationId?: number;
   editable: boolean;
   onSave: () => void;
@@ -23,7 +23,7 @@ interface RoutesContentsProps {
   configuration?: ApplicationConfigurationDetail;
   onUpdate: (
     applicationId: number,
-    request: UpdateApplicationConfigurationRequest
+    request: UpdateApplicationConfigurationRequest,
   ) => Promise<boolean>;
 }
 
@@ -63,7 +63,7 @@ export default function RoutesContents({
   const handleKeyChange = (index: number, v: string) => {
     setSaveError(null);
     setRoutes((prev) =>
-      prev.map((s, i) => (i === index ? { ...s, url: v } : s))
+      prev.map((s, i) => (i === index ? { ...s, url: v } : s)),
     );
     setIsDirty(true);
   };
@@ -71,7 +71,7 @@ export default function RoutesContents({
   const handleValueChange = (index: number, v: string) => {
     setSaveError(null);
     setRoutes((prev) =>
-      prev.map((s, i) => (i === index ? { ...s, port: Number(v) } : s))
+      prev.map((s, i) => (i === index ? { ...s, port: Number(v) } : s)),
     );
     setIsDirty(true);
   };
@@ -115,7 +115,7 @@ export default function RoutesContents({
       });
 
       const newEndpoints: ApplicationEndpointDetail[] = Array.from(
-        endpointsMap.entries()
+        endpointsMap.entries(),
       ).map(([port, routesList]) => ({
         port,
         routes: routesList,

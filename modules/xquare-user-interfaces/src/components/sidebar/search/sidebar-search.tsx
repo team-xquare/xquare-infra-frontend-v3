@@ -5,7 +5,7 @@ import {
   SideBarSearchInput,
 } from "./sidebar-search-style";
 
-interface SidebarSearchProps {
+export interface SidebarSearchProps {
   value?: string;
   placeholder: string;
   onSearch?: (value: string) => void;
@@ -22,7 +22,7 @@ function SidebarSearchComponent({
     (e: ChangeEvent<HTMLInputElement>) => {
       onSearch?.(e.target.value);
     },
-    [onSearch]
+    [onSearch],
   );
 
   return (

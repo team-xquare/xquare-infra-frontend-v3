@@ -3,7 +3,7 @@ import styled from "@emotion/styled";
 import { Xquare_colors } from "../../styles/colors";
 
 // 타입정의
-interface InputProps {
+export interface InputProps {
   value: string | number;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;

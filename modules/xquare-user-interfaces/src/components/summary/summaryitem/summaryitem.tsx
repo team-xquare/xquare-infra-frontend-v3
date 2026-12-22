@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import { Xquare_colors } from "../../../styles/colors";
 
-interface SummaryItemProps {
+export interface SummaryItemProps {
   SummaryValue: string;
 }
 

@@ -5,7 +5,7 @@ import { Xquare_colors } from "../../styles/colors";
 import { Link } from "react-router-dom";
 
 // 타입정의
-interface InputProps {
+export interface InputProps {
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;

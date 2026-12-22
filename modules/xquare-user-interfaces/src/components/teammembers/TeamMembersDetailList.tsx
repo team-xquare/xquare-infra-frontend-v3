@@ -16,7 +16,7 @@ function maskEmail(email?: string | null) {
   return `${maskedLocal}@${domain}`;
 }
 
-interface TeamMembersDetailListProps {
+export interface TeamMembersDetailListProps {
   members: Array<{ userId: number; role: string }>;
   loading: boolean;
   error: unknown;

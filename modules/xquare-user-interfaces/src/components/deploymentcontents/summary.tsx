@@ -8,7 +8,7 @@ import DatabaseImg from "../../assets/db.svg";
 import type { ApplicationDetail } from "@xquare/utils";
 import { getSelectedTeam } from "@xquare/utils";
 
-interface SummaryContentsProps {
+export interface SummaryContentsProps {
   appDetail?: ApplicationDetail;
   loading?: boolean;
   error?: Error | null;

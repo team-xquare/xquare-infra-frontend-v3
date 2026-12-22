@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import { Spinner } from "../spinner";
 
-interface LoadingOverlayProps {
+export interface LoadingOverlayProps {
   isLoading?: boolean;
 }
 

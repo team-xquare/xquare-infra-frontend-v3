@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { SideBarMenuItemLabel } from "./sidebar-item-style";
 
-interface SidebarItemProps {
+export interface SidebarItemProps {
   label: string;
   isActive?: boolean;
   onClick?: () => void;

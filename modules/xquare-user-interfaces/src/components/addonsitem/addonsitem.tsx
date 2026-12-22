@@ -5,7 +5,7 @@ import { Typography } from "../typography";
 import PodImg from "../../assets/pod.svg";
 import DatabaseImg from "../../assets/db.svg";
 
-interface AddonItemProps {
+export interface AddonItemProps {
   title: string;
   domain: string;
   type: string;

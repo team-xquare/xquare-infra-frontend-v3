@@ -12,7 +12,7 @@ import type { NoticeSummary } from "@xquare/utils";
 import { ErrorMessage } from "../errormessage";
 import { LoadingOverlay } from "../loadingoverlays";
 
-interface NoticeProps {
+export interface NoticeProps {
   page: number;
 }
 
@@ -31,7 +31,7 @@ function Notice({ page }: NoticeProps) {
 
   const currentPage = useMemo(
     () => (pagination.pageKey === page ? pagination.index : 0),
-    [pagination.pageKey, pagination.index, page]
+    [pagination.pageKey, pagination.index, page],
   );
 
   const isFullList = page === 3;
@@ -60,7 +60,7 @@ function Notice({ page }: NoticeProps) {
           setError(
             e instanceof Error
               ? e.message
-              : "공지 목록을 불러오는데 실패했습니다."
+              : "공지 목록을 불러오는데 실패했습니다.",
           );
         }
       }
@@ -73,7 +73,7 @@ function Notice({ page }: NoticeProps) {
 
   const { displayItems, hasNext } = useMemo(() => {
     const filtered = items.filter((n) =>
-      n.title.toLowerCase().includes(searchValue.trim().toLowerCase())
+      n.title.toLowerCase().includes(searchValue.trim().toLowerCase()),
     );
 
     if (!isFullList) {
