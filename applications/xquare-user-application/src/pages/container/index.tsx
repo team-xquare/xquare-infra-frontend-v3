@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthGuard } from "@xquare/hooks";
 import { Xquare_colors } from "@xquare/user-interfaces";
+import ConsoleTab from "./ConsoleTab";
 import ContainerList from "./ContainerList";
 import SummaryTab from "./SummaryTab";
 import DiskTab from "./DiskTab";
@@ -10,10 +11,10 @@ import ResourceTab from "./ResourceTab";
 import { mockContainers } from "./mock";
 
 const TABS = [
-  { id: "summary", label: "Summary", ready: true },
-  { id: "resource", label: "Resource", ready: true },
-  { id: "disk", label: "Disk", ready: true },
-  { id: "console", label: "Console", ready: false },
+  { id: "summary", label: "Summary" },
+  { id: "resource", label: "Resource" },
+  { id: "disk", label: "Disk" },
+  { id: "console", label: "Console" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -22,6 +23,7 @@ function ContainerPage() {
   useAuthGuard();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<TabId>("summary");
+  const [consoleRevision, setConsoleRevision] = useState(0);
   const [selectedId, setSelectedId] = useState(mockContainers[0]?.id);
 
   useEffect(() => {
@@ -35,7 +37,9 @@ function ContainerPage() {
       <PageHeader>
         <PageTitle>PVE CONTAINER</PageTitle>
         <PageDescription>
-          Proxmox 컨테이너(CT)의 상태와 리소스 사용 현황을 한눈에 확인하세요.
+          {activeTab === "console"
+            ? "Proxmox 컨테이너(CT)의 콘솔에 접속하고 터미널에서 직접 관리하세요."
+            : "Proxmox 컨테이너(CT)의 상태와 리소스 사용 현황을 한눈에 확인하세요."}
         </PageDescription>
       </PageHeader>
 
@@ -48,20 +52,27 @@ function ContainerPage() {
               role="tab"
               aria-selected={activeTab === tab.id}
               $active={activeTab === tab.id}
-              disabled={!tab.ready}
-              title={tab.ready ? undefined : "준비 중입니다"}
               onClick={() => setActiveTab(tab.id)}
             >
               {tab.label}
             </Tab>
           ))}
         </Tabs>
-        <CreateButton
-          type="button"
-          onClick={() => navigate("/container/create")}
-        >
-          CT/VM 생성
-        </CreateButton>
+        {activeTab === "console" ? (
+          <CreateButton
+            type="button"
+            onClick={() => setConsoleRevision((value) => value + 1)}
+          >
+            새로고침
+          </CreateButton>
+        ) : (
+          <CreateButton
+            type="button"
+            onClick={() => navigate("/container/create")}
+          >
+            CT/VM 생성
+          </CreateButton>
+        )}
       </TabNavigation>
 
       <Management>
@@ -84,6 +95,14 @@ function ContainerPage() {
                 container={selected}
               />
             </TabPanel>
+            {activeTab === "console" && (
+              <TabPanel role="tabpanel" aria-label="Console">
+                <ConsoleTab
+                  key={`${selected.id}-${consoleRevision}`}
+                  container={selected}
+                />
+              </TabPanel>
+            )}
           </>
         )}
       </Management>
@@ -145,10 +164,6 @@ const Tab = styled.button<{ $active: boolean }>`
   color: ${({ $active }) =>
     ($active ? Xquare_colors.purple[500] : Xquare_colors.gray[500]) as string};
   cursor: pointer;
-
-  &:disabled {
-    cursor: not-allowed;
-  }
 `;
 
 const CreateButton = styled.button`
