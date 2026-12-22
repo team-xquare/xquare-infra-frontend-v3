@@ -1,5 +1,6 @@
 import styled from "@emotion/styled";
 import { useEffect, useRef, useState } from "react";
+import { toPercent } from "./format";
 import StatusDot from "./StatusDot";
 import type { PveContainer } from "./types";
 
@@ -9,6 +10,24 @@ export default function ConsoleTab({ container }: { container: PveContainer }) {
   const [expanded, setExpanded] = useState(false);
   const running = container.status === "running";
   const isDesignContainer = container.id === 101;
+  const rootDisk = container.disks.find((disk) => disk.kind === "root");
+  const { rootDiskTotalGiB, rootDiskUsedGiB } = container.network;
+  const filesystem = isDesignContainer
+    ? "/dev/mapper/pve-vm--101"
+    : (rootDisk?.id ?? "-");
+  const filesystemWidth = Math.max(23, filesystem.length);
+  const availableGiB = Math.max(rootDiskTotalGiB - rootDiskUsedGiB, 0);
+  const diskSummary = [
+    `${"Filesystem".padEnd(filesystemWidth)}   Size   Used  Avail  Use%  Mounted on`,
+    [
+      filesystem.padEnd(filesystemWidth),
+      `${rootDiskTotalGiB}G`.padStart(5),
+      `${rootDiskUsedGiB}G`.padStart(6),
+      `${Number(availableGiB.toFixed(2))}G`.padStart(6),
+      `${toPercent(rootDiskUsedGiB, rootDiskTotalGiB)}%`.padStart(5),
+      ` ${rootDisk?.mountPath ?? "/"}`,
+    ].join(" "),
+  ].join("\n");
   const os = isDesignContainer ? "Ubuntu 22.04.4 LTS" : container.os;
   const prompt = "root@" + container.name + ":~#";
 
@@ -141,12 +160,7 @@ export default function ConsoleTab({ container }: { container: PveContainer }) {
                   {"\n\n"}
                   <span>{prompt} df -h /</span>
                   {"\n"}
-                  {
-                    "Filesystem               Size  Used Avail Use% Mounted on\n"
-                  }
-                  {isDesignContainer
-                    ? "/dev/mapper/pve-vm--101   32G  8.6G   22G  27% /"
-                    : container.disks.find((disk) => disk.kind === "root")?.id}
+                  {diskSummary}
                   {"\n\n"}
                 </>
               )}
@@ -164,12 +178,7 @@ export default function ConsoleTab({ container }: { container: PveContainer }) {
           <span>UTF-8 · 120 × 28</span>
         </Footer>
       </Panel>
-      <Help title="콘솔 미리보기에서는 실제 명령어를 실행할 수 없습니다.">
-        <span>
-          터미널을 클릭한 뒤 명령어를 입력하세요. 종료하려면 exit를 입력하세요.
-        </span>
-        <span>복사 Ctrl + Shift + C · 붙여넣기 Ctrl + Shift + V</span>
-      </Help>
+      <Help>출력 전용 콘솔 미리보기입니다. 명령어를 입력할 수 없습니다.</Help>
     </Section>
   );
 }
@@ -218,8 +227,7 @@ const Connection = styled.div`
   }
 `;
 
-const Help = styled(Row)`
-  flex-wrap: wrap;
+const Help = styled.p`
   color: #777;
   font-size: 12px;
 `;

@@ -38,7 +38,7 @@ function ContainerPage() {
         <PageTitle>PVE CONTAINER</PageTitle>
         <PageDescription>
           {activeTab === "console"
-            ? "Proxmox 컨테이너(CT)의 콘솔에 접속하고 터미널에서 직접 관리하세요."
+            ? "Proxmox 컨테이너(CT)의 콘솔 출력 예시를 확인하세요."
             : "Proxmox 컨테이너(CT)의 상태와 리소스 사용 현황을 한눈에 확인하세요."}
         </PageDescription>
       </PageHeader>
